@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام تفعيل الوكالات - سوبر أدمن & أدمن</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(145deg, #0b2a3e 0%, #1a4b63 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 850px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 40px;
+            box-shadow: 0 25px 50px -8px rgba(0,0,0,0.6);
+            padding: 2.5rem 2.2rem;
+            transition: all 0.2s ease;
+        }
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0a2e42;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 3px solid #1f6e8c;
+            padding-bottom: 18px;
+            margin-bottom: 25px;
+        }
+        h1 i {
+            color: #1f7a9c;
+            font-size: 2.1rem;
+        }
+        .sub-header {
+            background: #e5f0f7;
+            padding: 12px 20px;
+            border-radius: 60px;
+            display: inline-block;
+            color: #0a3a4e;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            letter-spacing: 0.3px;
+        }
+        .sub-header i {
+            margin-left: 8px;
+            color: #00668c;
+        }
+        .form-group {
+            margin-bottom: 22px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #1a4d66;
+            margin-bottom: 6px;
+            font-size: 0.98rem;
+        }
+        .form-group label i {
+            width: 24px;
+            color: #1f7a9c;
+        }
+        .form-group input, 
+        .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #dce9f2;
+            border-radius: 30px;
+            font-size: 1rem;
+            background: #fafdff;
+            transition: 0.2s;
+            outline: none;
+        }
+        .form-group input:focus, 
+        .form-group select:focus {
+            border-color: #1f8db3;
+            box-shadow: 0 0 0 4px rgba(31, 141, 179, 0.2);
+            background: #ffffff;
+        }
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .form-row .form-group {
+            flex: 1 1 calc(50% - 10px);
+            min-width: 200px;
+        }
+        .phone-group {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        .phone-group select {
+            flex: 0 0 120px;
+            min-width: 100px;
+            padding: 14px 12px;
+        }
+        .phone-group input {
+            flex: 1;
+        }
+        .required-star {
+            color: #c0392b;
+            margin-right: 4px;
+        }
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px;
+            margin: 35px 0 20px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 16px 30px;
+            border-radius: 60px;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+            background: #2f7c9e;
+            cursor: pointer;
+            transition: all 0.25s;
+            text-decoration: none;
+            box-shadow: 0 6px 14px rgba(0, 40, 60, 0.25);
+            flex: 1 1 180px;
+            min-width: 160px;
+            letter-spacing: 0.3px;
+        }
+        .btn i {
+            font-size: 1.2rem;
+        }
+        .btn-whatsapp-super {
+            background: #25a36b;
+        }
+        .btn-whatsapp-super:hover {
+            background: #1e8a5a;
+            transform: scale(1.02);
+            box-shadow: 0 8px 18px rgba(37, 163, 107, 0.4);
+        }
+        .btn-whatsapp-assist {
+            background: #3b9bc0;
+        }
+        .btn-whatsapp-assist:hover {
+            background: #2d86aa;
+            transform: scale(1.02);
+            box-shadow: 0 8px 18px rgba(59, 155, 192, 0.4);
+        }
+        .btn-email {
+            background: #d35400;
+        }
+        .btn-email:hover {
+            background: #b54a00;
+            transform: scale(1.02);
+            box-shadow: 0 8px 18px rgba(211, 84, 0, 0.4);
+        }
+        .btn-submit {
+            background: #1d5b7a;
+            width: 100%;
+            margin-top: 10px;
+            padding: 18px;
+            font-size: 1.25rem;
+            flex: 0 1 100%;
+        }
+        .btn-submit:hover {
+            background: #134b66;
+            transform: scale(1.01);
+            box-shadow: 0 8px 20px rgba(20, 80, 110, 0.5);
+        }
+        .footer-note {
+            text-align: center;
+            color: #3b6d86;
+            font-size: 0.9rem;
+            border-top: 1px solid #d3e2ed;
+            padding-top: 22px;
+            margin-top: 15px;
+        }
+        .footer-note i {
+            color: #1f7a9c;
+        }
+        @media (max-width: 600px) {
+            .container { padding: 1.8rem 1.2rem; }
+            h1 { font-size: 1.7rem; flex-wrap: wrap; }
+            .btn { flex: 1 1 100%; }
+            .phone-group { flex-wrap: wrap; }
+            .phone-group select { flex: 1 1 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>
+        <i class="fas fa-user-shield"></i> 
+        نظام تفعيل الوكالات
+    </h1>
+    <div class="sub-header">
+        <i class="fas fa-clock"></i> يرجى تعبئة جميع الحقول لضمان سرعة التفعيل
+    </div>
+
+    <form id="agencyForm" onsubmit="return false;">
+        <div class="form-row">
+            <div class="form-group">
+                <label><i class="fas fa-store"></i> اسم الوكالة <span class="required-star">*</span></label>
+                <input type="text" id="agencyName" placeholder="مثال: الوكالة الوطنية" required>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-id-badge"></i> ID الوكيل <span class="required-star">*</span></label>
+                <input type="text" id="agentId" placeholder="معرف الوكيل" required>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label><i class="fas fa-phone"></i> رقم الوكيل <span class="required-star">*</span></label>
+                <div class="phone-group">
+                    <select id="countryCode" required>
+                        <option value="">الرمز</option>
+                        <option value="+966">🇸🇦 +966</option>
+                        <option value="+971">🇦🇪 +971</option>
+                        <option value="+20">🇪🇬 +20</option>
+                        <option value="+962">🇯🇴 +962</option>
+                        <option value="+961">🇱🇧 +961</option>
+                        <option value="+963">🇸🇾 +963</option>
+                        <option value="+970">🇵🇸 +970</option>
+                        <option value="+972">🇮🇱 +972</option>
+                        <option value="+964">🇮🇶 +964</option>
+                        <option value="+965">🇰🇼 +965</option>
+                        <option value="+973">🇧🇭 +973</option>
+                        <option value="+974">🇶🇦 +974</option>
+                        <option value="+968">🇴🇲 +968</option>
+                        <option value="+967">🇾🇪 +967</option>
+                        <option value="+218">🇱🇾 +218</option>
+                        <option value="+216">🇹🇳 +216</option>
+                        <option value="+213">🇩🇿 +213</option>
+                        <option value="+212">🇲🇦 +212</option>
+                        <option value="+222">🇲🇷 +222</option>
+                        <option value="+249">🇸🇩 +249</option>
+                        <option value="+252">🇸🇴 +252</option>
+                        <option value="+253">🇩🇯 +253</option>
+                        <option value="+269">🇰🇲 +269</option>
+                    </select>
+                    <input type="tel" id="agentPhone" placeholder="رقم الهاتف" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-globe-asia"></i> البلد <span class="required-star">*</span></label>
+                <select id="countrySelect" required>
+                    <option value="">-- اختر الدولة --</option>
+                    <option value="الأردن">الأردن</option>
+                    <option value="الإمارات العربية المتحدة">الإمارات العربية المتحدة</option>
+                    <option value="البحرين">البحرين</option>
+                    <option value="الجزائر">الجزائر</option>
+                    <option value="السعودية">السعودية</option>
+                    <option value="السودان">السودان</option>
+                    <option value="العراق">العراق</option>
+                    <option value="الكويت">الكويت</option>
+                    <option value="المغرب">المغرب</option>
+                    <option value="اليمن">اليمن</option>
+                    <option value="سوريا">سوريا</option>
+                    <option value="عمان">عمان</option>
+                    <option value="فلسطين">فلسطين</option>
+                    <option value="قطر">قطر</option>
+                    <option value="لبنان">لبنان</option>
+                    <option value="ليبيا">ليبيا</option>
+                    <option value="مصر">مصر</option>
+                    <option value="موريتانيا">موريتانيا</option>
+                    <option value="تونس">تونس</option>
+                    <option value="جيبوتي">جيبوتي</option>
+                    <option value="الصومال">الصومال</option>
+                    <option value="جزر القمر">جزر القمر</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label><i class="fas fa-user-tie"></i> اسم الأدمن <span class="required-star">*</span></label>
+                <input type="text" id="adminName" placeholder="اسم الأدمن المسؤول" required>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-fingerprint"></i> ID الأدمن <span class="required-star">*</span></label>
+                <input type="text" id="adminId" placeholder="معرف الأدمن" required>
+            </div>
+        </div>
+
+        <!-- أزرار الإرسال والتواصل -->
+        <div class="actions">
+            <a href="#" id="whatsappSuperBtn" class="btn btn-whatsapp-super">
+                <i class="fab fa-whatsapp"></i> إرسال إلى السوبر أدمن
+            </a>
+            <a href="#" id="whatsappAssistBtn" class="btn btn-whatsapp-assist">
+                <i class="fab fa-whatsapp"></i> مساعد السوبر أدمن
+            </a>
+            <a href="#" id="emailBtn" class="btn btn-email">
+                <i class="fas fa-envelope"></i> ارسال عبر البريد
+            </a>
+        </div>
+
+        <button type="button" id="submitDataBtn" class="btn btn-submit">
+            <i class="fas fa-paper-plane"></i> إرسال البيانات
+        </button>
+    </form>
+
+    <div class="footer-note">
+        <i class="fas fa-check-circle"></i> جميع البيانات ستُرسل إلى السوبر أدمن للمراجعة
+    </div>
+</div>
+
+<script>
+    (function() {
+        // عناصر النموذج
+        const agencyName = document.getElementById('agencyName');
+        const agentId = document.getElementById('agentId');
+        const countryCode = document.getElementById('countryCode');
+        const agentPhone = document.getElementById('agentPhone');
+        const countrySelect = document.getElementById('countrySelect');
+        const adminName = document.getElementById('adminName');
+        const adminId = document.getElementById('adminId');
+
+        // الأزرار
+        const whatsappSuper = document.getElementById('whatsappSuperBtn');
+        const whatsappAssist = document.getElementById('whatsappAssistBtn');
+        const emailBtn = document.getElementById('emailBtn');
+        const submitBtn = document.getElementById('submitDataBtn');
+
+        // رقم واتساب المطلوب (السوبر أدمن ومساعده)
+        const WHATSAPP_NUMBER = '01029051042';
+        // البريد الإلكتروني المستلم
+        const EMAIL_RECIPIENT = 'el7kmdar7@gmail.com';
+
+        // دالة لجمع البيانات النصية (للاتساب والبريد)
+        function getFormattedData() {
+            const name = agencyName.value.trim() || '(غير مدخل)';
+            const agId = agentId.value.trim() || '(غير مدخل)';
+            const code = countryCode.value || '';
+            const phone = agentPhone.value.trim() || '(غير مدخل)';
+            const fullPhone = code + ' ' + phone;
+            const country = countrySelect.value || '(غير محدد)';
+            const admName = adminName.value.trim() || '(غير مدخل)';
+            const admId = adminId.value.trim() || '(غير مدخل)';
+
+            return `اسم الوكالة: ${name}%0AID الوكيل: ${agId}%0Aرقم الوكيل: ${fullPhone}%0Aالبلد: ${country}%0Aاسم الأدمن: ${admName}%0AID الأدمن: ${admId}`;
+        }
+
+        // دالة للتحقق من الحقول (ترجع رسالة خطأ أو null)
+        function validateFields() {
+            const fields = [
+                { el: agencyName, label: 'اسم الوكالة' },
+                { el: agentId, label: 'ID الوكيل' },
+                { el: countryCode, label: 'رمز الدولة' },
+                { el: agentPhone, label: 'رقم الوكيل' },
+                { el: countrySelect, label: 'البلد' },
+                { el: adminName, label: 'اسم الأدمن' },
+                { el: adminId, label: 'ID الأدمن' }
+            ];
+            for (let f of fields) {
+                if (!f.el.value.trim()) {
+                    return `الرجاء تعبئة حقل "${f.label}"`;
+                }
+            }
+            // تحقق خاص للـ select
+            if (countrySelect.value === '') {
+                return 'الرجاء اختيار الدولة من القائمة';
+            }
+            if (countryCode.value === '') {
+                return 'الرجاء اختيار رمز الدولة';
+            }
+            return null;
+        }
+
+        // بناء رابط واتساب مع رقم ثابت ورسالة مخصصة
+        function buildWhatsAppLink(customMessage) {
+            const baseData = getFormattedData();
+            let fullMessage = baseData;
+            if (customMessage) {
+                fullMessage = customMessage + '%0A%0A' + baseData;
+            }
+            return `https://wa.me/${WHATSAPP_NUMBER}?text=${fullMessage}`;
+        }
+
+        // تحديث روابط الأزرار ديناميكياً
+        function updateButtons() {
+            // السوبر أدمن
+            const superMsg = '📢 *طلب تفعيل وكالة - للسوبر أدمن*';
+            whatsappSuper.href = buildWhatsAppLink(superMsg);
+
+            // مساعد السوبر أدمن
+            const assistMsg = '🆘 *طلب تفعيل وكالة - لمساعد السوبر أدمن*';
+            whatsappAssist.href = buildWhatsAppLink(assistMsg);
+
+            // البريد الإلكتروني - تم التعديل هنا
+            const subject = encodeURIComponent('طلب تفعيل وكالة جديدة');
+            const body = getFormattedData().replace(/%0A/g, '\n');
+            emailBtn.href = `mailto:${EMAIL_RECIPIENT}?subject=${subject}&body=${body}`;
+        }
+
+        // معالج إرسال البيانات (زر الإرسال)
+        function handleSubmit() {
+            const error = validateFields();
+            if (error) {
+                alert(`⚠️ ${error}`);
+                return;
+            }
+            const data = getFormattedData().replace(/%0A/g, '\n');
+            alert(`✅ تم إرسال البيانات بنجاح إلى السوبر أدمن.\n\n${data}`);
+            // هنا يمكن إضافة كود إرسال إلى API
+        }
+
+        // ربط مستمعي الأحداث للتحديث التلقائي
+        function attachInputListeners() {
+            const inputs = [agencyName, agentId, countryCode, agentPhone, countrySelect, adminName, adminId];
+            inputs.forEach(input => {
+                input.addEventListener('input', updateButtons);
+                input.addEventListener('change', updateButtons);
+            });
+        }
+
+        // منع الانتقال إذا كانت الحقول ناقصة (للأزرار)
+        function interceptAndValidate(e) {
+            const error = validateFields();
+            if (error) {
+                e.preventDefault();
+                alert(`⚠️ ${error}`);
+                return false;
+            }
+            return true;
+        }
+
+        // إضافة مستمعين للأزرار
+        whatsappSuper.addEventListener('click', function(e) {
+            if (!interceptAndValidate(e)) e.preventDefault();
+        });
+
+        whatsappAssist.addEventListener('click', function(e) {
+            if (!interceptAndValidate(e)) e.preventDefault();
+        });
+
+        emailBtn.addEventListener('click', function(e) {
+            if (!interceptAndValidate(e)) e.preventDefault();
+        });
+
+        submitBtn.addEventListener('click', handleSubmit);
+
+        // التهيئة
+        function init() {
+            updateButtons();
+            attachInputListeners();
+            document.getElementById('agencyForm').addEventListener('change', updateButtons);
+        }
+
+        init();
+    })();
+</script>
+</body>
+</html>
